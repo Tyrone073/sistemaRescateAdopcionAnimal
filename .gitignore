@@ -28,3 +28,7 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Office/Word/Temporales ###
+~$*
+*.tmp

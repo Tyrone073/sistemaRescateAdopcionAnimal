@@ -80,4 +80,4 @@ La paleta de colores y los valores estructurales están definidos en `:root` par
    * `.tabla`: Tabla de ancho completo con cabecera en color primario, celdas con relleno uniforme y resaltado al pasar el cursor sobre cada fila (`tr:hover`).
 
 ### 4. Muestrario Visual (`ui-kit/index.html`)
-El archivo [`ui-kit/index.html`](ui-kit/index.html) funciona como catálogo visual interactivo donde se comprueba el funcionamiento de todos los componentes anteriores antes de integrarlos en los módulos finales del sistema.
+El archivo [`docs/ui-kit/index.html`](https://tyrone073.github.io/sistemaRescateAdopcionAnimal/ui-kit/index.html) funciona como catálogo visual interactivo donde se comprueba el funcionamiento de todos los componentes anteriores antes de integrarlos en los módulos finales del sistema.

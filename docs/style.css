@@ -24,7 +24,8 @@
     /* neutros y superficies */
     --color-fondo: #f4f6f9;
     --color-superficie: #ffffff;
-    --color-texto: #212529;
+    --color-texto-negro: #212529;
+    --color-texto-blanco: #ffffff;
     --color-texto-suave: #5a6268;
     --color-borde: #ced4da;
 
@@ -45,7 +46,7 @@
 body {
     font-family: var(--fuente-base);
     background-color: var(--color-fondo);
-    color: var(--color-texto);
+    color: var(--color-texto-negro);
     font-size: 16px;
     line-height: 1.6;
 }
@@ -59,7 +60,7 @@ body {
 
 .header {
     background-color: var(--color-primario);
-    color: #ffffff;
+    color: var(--color-texto-blanco);
     padding: 32px 20px;
     text-align: center;
     margin-bottom: 32px;
@@ -91,7 +92,7 @@ body {
 .paleta-item {
     padding: 16px;
     border-radius: var(--radio-borde);
-    color: #ffffff;
+    color: var(--color-texto-blanco);
     font-weight: 600;
     min-width: 150px;
     text-align: center;
@@ -111,9 +112,88 @@ body {
 
 .fondo-advertencia {
     background-color: var(--color-advertencia);
-    color: var(--color-texto);
 }
 
 .fondo-peligro {
     background-color: var(--color-peligro);
+}
+
+/* COMPONENTES: BOTONES (clase base .btn y variantes) */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: var(--radio-borde);
+    cursor: pointer;
+    transition: var(--transicion);
+}
+
+/* accesibilidad al navegar con teclado (:focus) */
+.btn:focus {
+    outline: 3px solid rgba(27, 54, 93, 0.4);
+    outline-offset: 2px;
+}
+
+.btn-primario {
+    background-color: var(--color-primario);
+    color: var(--color-texto-blanco);
+}
+
+.btn-primario:hover {
+    background-color: var(--color-primario-hover);
+}
+
+.btn-secundario {
+    background-color: var(--color-secundario);
+    color: var(--color-texto-blanco);
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-secundario-hover);
+}
+
+.btn-peligro {
+    background-color: var(--color-peligro);
+    color: var(--color-texto-blanco);
+}
+
+.btn-peligro:hover {
+    background-color: var(--color-peligro-hover);
+}
+
+/* COMPONENTES: ALERTAS Y BADGES */
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 50px;
+}
+
+/* urgencia alta / critico */
+.badge-alta {
+    background-color: var(--color-peligro-bg);
+    color: var(--color-peligro-texto);
+    border: 1px solid var(--color-peligro);
+}
+
+/* urgencia media / en proceso */
+.badge-media {
+    background-color: var(--color-advertencia-bg);
+    color: var(--color-advertencia-texto);
+    border: 1px solid var(--color-advertencia);
+}
+
+/* urgencia baja / adoptado */
+.badge-baja {
+    background-color: var(--color-exito-bg);
+    color: var(--color-exito-texto);
+    border: 1px solid var(--color-exito);
 }

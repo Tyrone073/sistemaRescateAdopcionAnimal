@@ -1,0 +1,119 @@
+/* CONFIGURACION DEL DESIGN SYSTEM (:root, reset y tipografia) */
+:root {
+    /* paleta de colores (Sistema de Rescate Animal) */
+    --color-primario: #1b365d;        /* Azul marino */
+    --color-primario-hover: #122540;
+    --color-secundario: #2e7d32;      /* Verde */
+    --color-secundario-hover: #1b5e20;
+    --color-acento: #d4a017;          /* Dorado/Mostaza/naranjaAmarillento */
+
+    /* colores semanticos (Estados y Alertas) */
+    --color-exito: #28a745;
+    --color-exito-bg: #d4edda;
+    --color-exito-texto: #155724;
+
+    --color-advertencia: #ffc107;
+    --color-advertencia-bg: #fff3cd;
+    --color-advertencia-texto: #856404;
+
+    --color-peligro: #dc3545;
+    --color-peligro-hover: #b02a37;
+    --color-peligro-bg: #f8d7da;
+    --color-peligro-texto: #721c24;
+
+    /* neutros y superficies */
+    --color-fondo: #f4f6f9;
+    --color-superficie: #ffffff;
+    --color-texto: #212529;
+    --color-texto-suave: #5a6268;
+    --color-borde: #ced4da;
+
+    /* tipografia y espaciado */
+    --fuente-base: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radio-borde: 8px;
+    --sombra-tarjeta: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transicion: all 0.2s ease-in-out;
+}
+
+/* regla general de box-sizing */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-base);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ESTILOS DE ESTRUCTURA GENERAL */
+.contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.header {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    padding: 32px 20px;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.seccion {
+    background-color: var(--color-superficie);
+    padding: 28px;
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-tarjeta);
+    margin-bottom: 32px;
+}
+
+.seccion h2 {
+    color: var(--color-primario);
+    border-bottom: 2px solid var(--color-fondo);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+.filas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+/* cuadros de muestra para la paleta de colores */
+.paleta-item {
+    padding: 16px;
+    border-radius: var(--radio-borde);
+    color: #ffffff;
+    font-weight: 600;
+    min-width: 150px;
+    text-align: center;
+}
+
+.fondo-primario {
+    background-color: var(--color-primario);
+}
+
+.fondo-secundario {
+    background-color: var(--color-secundario);
+}
+
+.fondo-exito {
+    background-color: var(--color-exito);
+}
+
+.fondo-advertencia {
+    background-color: var(--color-advertencia);
+    color: var(--color-texto);
+}
+
+.fondo-peligro {
+    background-color: var(--color-peligro);
+}

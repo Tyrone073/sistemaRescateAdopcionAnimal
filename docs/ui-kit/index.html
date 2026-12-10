@@ -46,8 +46,69 @@
         </div>
     </section>
 
-</main>
+    <!-- formularios -->
+    <section class="seccion">
+        <h2>4. Campos de Formulario (Inputs y Selects)</h2>
 
+        <form action="#" method="post">
+            <div class="form-grupo">
+                <label for="demoNombre" class="form-label">Nombre del Rescatista:</label>
+                <input type="text" id="demoNombre" class="form-control" placeholder="Haz clic aquí para ver el sombreado (:focus)">
+            </div>
+
+            <div class="form-grupo">
+                <label for="demoCategoria" class="form-label">Categoría del Animal:</label>
+                <select id="demoCategoria" class="form-control">
+                    <option value="">-- Seleccione una opción --</option>
+                    <option value="perros">Perros</option>
+                    <option value="gatos">Gatos</option>
+                    <option value="fauna">Fauna Silvestre</option>
+                </select>
+            </div>
+        </form>
+    </section>
+
+    <!-- tarjetas -->
+    <section class="seccion">
+        <h2>5. Tarjetas de Casos de Rescate (Cards)</h2>
+
+        <div class="filas">
+
+            <article class="card">
+                <div class="card-header">
+                    <h3 class="card-titulo">Caso #001 - Firulais</h3>
+                    <span class="badge badge-alta">Alta</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Categoría:</strong> Perros</p>
+                    <p><strong>Ubicación:</strong> Av. Universitaria, Portoviejo</p>
+                    <p><strong>Estado:</strong> Requiere atención veterinaria inmediata.</p>
+                </div>
+                <div class="card-footer">
+                    <button type="button" class="btn btn-primario">Ver Detalles</button>
+                    <button type="button" class="btn btn-peligro">Reportar Emergencia</button>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-header">
+                    <h3 class="card-titulo">Caso #002 - Michi Centro</h3>
+                    <span class="badge badge-baja">Baja</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Categoría:</strong> Gatos</p>
+                    <p><strong>Ubicación:</strong> Parque Central</p>
+                    <p><strong>Estado:</strong> Recuperado y listo para adopción.</p>
+                </div>
+                <div class="card-footer">
+                    <button type="button" class="btn btn-secundario">Iniciar Adopción</button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+</main>
 
 </body>
 </html>

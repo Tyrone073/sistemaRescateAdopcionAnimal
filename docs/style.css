@@ -1,11 +1,11 @@
 /* CONFIGURACION DEL DESIGN SYSTEM (:root, reset y tipografia) */
 :root {
     /* paleta de colores (Sistema de Rescate Animal) */
-    --color-primario: #1b365d;        /* Azul marino */
+    --color-primario: #1b365d; /* Azul marino */
     --color-primario-hover: #122540;
-    --color-secundario: #2e7d32;      /* Verde */
+    --color-secundario: #2e7d32; /* Verde */
     --color-secundario-hover: #1b5e20;
-    --color-acento: #d4a017;          /* Dorado/Mostaza/naranjaAmarillento */
+    --color-acento: #d4a017; /* Dorado/Mostaza/naranjaAmarillento */
 
     /* colores semanticos (Estados y Alertas) */
     --color-exito: #28a745;
@@ -197,3 +197,80 @@ body {
     color: var(--color-exito-texto);
     border: 1px solid var(--color-exito);
 }
+
+/* COMPONENTES: FORMULARIOS */
+.form-grupo {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--color-primario);
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--color-texto-negro);
+    background-color: var(--color-superficie);
+    border: 1.5px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    transition: var(--transicion);
+}
+
+/* sombreado e indicador visual al hacer clic o enfocar */
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 4px rgba(27, 54, 93, 0.18);
+}
+
+/* COMPONENTES: TARJETAS (CARDS) */
+.card {
+    background-color: var(--color-superficie);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-tarjeta);
+    width: 440px;
+    overflow: hidden;
+    transition: var(--transicion);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+    padding: 16px 20px;
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-titulo {
+    font-size: 18px;
+    color: var(--color-primario);
+}
+
+.card-body {
+    padding: 20px;
+    color: var(--color-texto-suave);
+}
+
+.card-footer {
+    padding: 14px 20px;
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+

@@ -376,5 +376,8 @@ body {
     list-style: none;
 }
 
-
+/*/ Aside de las listas de reportar.html y rescates.html/*/
+.aside ul{
+    padding-left: 20px;
+}
 

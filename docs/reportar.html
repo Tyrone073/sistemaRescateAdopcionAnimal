@@ -4,109 +4,128 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1"><!-- viewport adapta el tamaño de la pagina a pantallas moviles -->
     <title>Sistema de Control de Rescate y Adopción - Reportar</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <img src="assets/img/Logo_Transparente.png" alt="Logo del Sistema de Rescate Animal">
-        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html" target="_blank">Inicio</a></li><!-- target _blank abre nueva pagina al ingresar en el enlace-->
-                <li><a href="reportar.html" target="_blank">Reportar Rescate</a></li>
-                <li><a href="rescates.html" target="_blank">Ver Rescates</a></li>
-            </ul>
-        </nav>
+    <header class="header">
+        <div class="header-contenido">
+            <img class="logo" src="assets/img/Logo_Transparente.png" alt="Logo del Sistema de Rescate Animal">
+
+            <div class="header-texto">
+                <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+                <p>Plataforma para el reporte, seguimiento y adopción de animales rescatados.</p>
+            </div>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-lista-enlaces">
+                    <li><a class="nav-enlace" href="index.html" target="_blank">Inicio</a></li>
+                    <li><a class="nav-enlace" href="reportar.html">Reportar Rescate</a></li>
+                    <li><a class="nav-enlace" href="rescates.html">Ver Rescates</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <section>
+    <main class="contenedor">
+        <section class="seccion">
             <h2>Formulario de Reporte de Rescate</h2>
 
             <article><!-- article agrupa el contenido principal e independiente de la seccion (el formulario) -->
                 <p>Por favor complete el siguiente formulario con la información precisa sobre el animal en riesgo.</p>
 
                 <form action="#" method="post"><!-- formulario q envia los datos con el metodo post (metodos CRUD)-->
-                    <fieldset>
-                        <legend>Información del Rescatista / Reportante</legend><!-- titulo del fieldset-->
+                    <fieldset class="seccion">
+                        <legend><strong>Información del Rescatista / Reportante</strong></legend><!-- titulo del fieldset-->
 
-                        <!-- for conecta la etiqueta label con el id del input-->
-                        <label for="nombreReportante">Nombre Completo:</label>
-                        <br>
-                        <input type="text" id="nombreReportante" name="nombre_reportante" required placeholder="Ej. Tyrone Pilay"><!-- required exige llenar el campo antes de enviar, placeholder muestra un texto de ejemplo -->
-                        <br><br>
+                        <div class="form-grupo">
+                            <!-- for="" conecta la etiqueta label con el id del input-->
+                            <label class="form-label" for="nombreReportante">Nombre Completo:</label>
+                            <input class="form-control" type="text" id="nombreReportante" name="nombre_reportante" required placeholder="Ej. Tyrone Pilay"><!-- required exige llenar el campo antes de enviar, placeholder muestra un texto de ejemplo -->
+                        </div>
 
-                        <label for="correoReportante">Correo Electrónico:</label>
-                        <br>
-                        <input type="email" id="correoReportante" name="correo_reportante" required placeholder="ejemplo@correo.com">
-                        <br><br>
+                        <div class="form-grupo">
+                            <label class="form-label" for="correoReportante">Correo Electrónico:</label>
+                            <input class="form-control" type="email" id="correoReportante" name="correo_reportante" required placeholder="ejemplo@correo.com">
+                        </div>
 
-                        <label for="telefonoReportante">Teléfono de Contacto:</label>
-                        <br>
-                        <input type="tel" id="telefonoReportante" name="telefono_reportante" required placeholder="099 3456 78">
-                        <br><br>
+                        <div class="form-grupo">
+                            <label class="form-label" for="telefonoReportante">Teléfono de Contacto:</label>
+                            <input class="form-control" type="tel" id="telefonoReportante" name="telefono_reportante" required placeholder="099 3456 78">
+                        </div>
                     </fieldset>
 
-                    <fieldset>
-                        <legend>Detalles del Rescate</legend>
+                    <fieldset class="seccion">
+                        <legend><strong>Detalles del Rescate</strong></legend>
 
-                        <label for="tituloCaso">Título del Caso / Nombre Provisional:</label>
-                        <br>
-                        <input type="text" id="tituloCaso" name="titulo_caso" required placeholder="Ej. Perro rescatado en Av. Central">
-                        <br><br>
+                        <div class="form-grupo">
+                            <label class="form-label" for="tituloCaso">Título del Caso / Nombre Provisional:</label>
+                            <input class="form-control" type="text" id="tituloCaso" name="titulo_caso" required placeholder="Ej. Perro rescatado en Av. Central">
+                        </div>
 
-                        <label for="tipoAnimal">Categoría del Animal:</label>
-                        <br>
-                        <select id="tipoAnimal" name="tipo_animal" required><!-- select crea una lista desplegable de opciones -->
-                            <option value="">-- Seleccione una opción --</option>
-                            <option value="perros">Perros</option>
-                            <option value="gatos">Gatos</option>
-                            <option value="fauna_silvestre">Fauna Silvestre</option>
-                        </select>
-                        <br><br>
+                        <div class="form-grupo">
+                            <label class="form-label" for="tipoAnimal">Categoría del Animal:</label>
+                            <select class="form-control" id="tipoAnimal" name="tipo_animal" required><!-- select crea una lista desplegable de opciones -->
+                                <option value="">-- Seleccione una opción --</option>
+                                <option value="perros">Perros</option>
+                                <option value="gatos">Gatos</option>
+                                <option value="fauna_silvestre">Fauna Silvestre</option>
+                            </select>
+                        </div>
 
-                        <p>Nivel de Urgencia Médica:</p>
-                        <input type="radio" id="urgenciaAlta" name="urgencia" value="alta" required><!-- type="radio" permite seleccionar solo una opcion del grupo con el mismo name -->
-                        <label for="urgenciaAlta">Alta</label><br>
-                        <input type="radio" id="urgenciaMedia" name="urgencia" value="media">
-                        <label for="urgenciaMedia">Media</label><br>
-                        <input type="radio" id="urgenciaBaja" name="urgencia" value="baja">
-                        <label for="urgenciaBaja">Baja</label>
-                        <br><br>
+                        <div class="form-grupo">
+                            <p class="form-label">Nivel de Urgencia Médica:</p>
+                            <div class="filas">
+                                <label for="urgenciaAlta">
+                                    <input type="radio" id="urgenciaAlta" name="urgencia" value="alta" required><!-- type="radio" permite seleccionar solo una opcion del grupo con el mismo name -->
+                                    <span class="badge badge-alta">Alta</span>
+                                </label>
+                                <label for="urgenciaMedia">
+                                    <input type="radio" id="urgenciaMedia" name="urgencia" value="media">
+                                    <span class="badge badge-media">Media</span>
+                                </label>
+                                <label for="urgenciaBaja">
+                                    <input type="radio" id="urgenciaBaja" name="urgencia" value="baja">
+                                    <span class="badge badge-baja">Baja</span>
+                                </label>
+                            </div>
+                        </div>
 
-                        <label for="fechaRescate">Fecha del Incidente/Reporte:</label>
-                        <br>
-                        <input type="date" id="fechaRescate" name="fecha_rescate" required><!-- este input no necesita placeholder porq ese tipo ya lo incorpora-->
-                        <br><br>
+                        <div class="form-grupo">
+                            <label class="form-label" for="fechaRescate">Fecha del Incidente/Reporte:</label>
+                            <input class="form-control" type="date" id="fechaRescate" name="fecha_rescate" required><!-- este input no necesita placeholder porq ese tipo ya lo incorpora-->
+                        </div>
 
-                        <label for="ubicacion">Ubicación / Dirección del Hallazgo:</label>
-                        <br>
-                        <input type="text" id="ubicacion" name="ubicacion" required placeholder="Calle, ciudad o referencia">
-                        <br><br>
+                        <div class="form-grupo">
+                            <label class="form-label" for="ubicacion">Ubicación / Dirección del Hallazgo:</label>
+                            <input class="form-control" type="text" id="ubicacion" name="ubicacion" required placeholder="Calle, ciudad o referencia">
+                        </div>
 
-                        <label for="estadoSalud">Estado de Salud Inicial:</label>
-                        <br>
-                        <select id="estadoSalud" name="estado_salud" required>
-                            <option value="">-- Seleccione el estado --</option>
-                            <option value="bueno">Bueno / Estable</option>
-                            <option value="herido">Herido / Requiere atención urgente</option>
-                            <option value="desnutrido">Desnutrido</option>
-                            <option value="critico">Crítico</option>
-                        </select>
-                        <br><br>
+                        <div class="form-grupo">
+                            <label class="form-label" for="estadoSalud">Estado de Salud Inicial:</label>
+                            <select class="form-control" id="estadoSalud" name="estado_salud" required>
+                                <option value="">-- Seleccione el estado --</option>
+                                <option value="bueno">Bueno / Estable</option>
+                                <option value="herido">Herido / Requiere atención urgente</option>
+                                <option value="desnutrido">Desnutrido</option>
+                                <option value="critico">Crítico</option>
+                            </select>
+                        </div>
 
-                        <label for="descripcion">Descripción detallada de la situación:</label>
-                        <br>
-                        <textarea id="descripcion" name="descripcion" rows="4" cols="50" placeholder="Escriba aquí los detalles..." required></textarea><!-- textarea crea un cuadro de texto de varias lineas -->
-                        <br><br>
+                        <div class="form-grupo">
+                            <label class="form-label" for="descripcion">Descripción detallada de la situación:</label>
+                            <textarea class="form-control" id="descripcion" name="descripcion" rows="4" cols="50" placeholder="Escriba aquí los detalles..." required></textarea><!-- textarea crea un cuadro de texto de varias lineas -->
+                        </div>
                     </fieldset>
 
-                    <button type="submit">Enviar Reporte</button><!-- type submit envia la informacion del formulario -->
-                    <button type="reset">Limpiar Formulario</button><!-- type reset borra todos los campos del formulario -->
+                    <div class="filas">
+                        <button type="submit" class="btn btn-primario">Enviar Reporte</button><!-- type submit envia la informacion del formulario -->
+                        <button type="reset" class="btn btn-peligro">Limpiar Formulario</button><!-- type reset borra todos los campos del formulario -->
+                    </div>
                 </form>
             </article>
         </section>
 
-        <aside><!-- otra nota para cumplir todas las etiquetas semanticas -->
+        <aside class="seccion aside"><!-- otra nota para cumplir todas las etiquetas semanticas -->
             <h2>Recomendaciones de Seguridad</h2>
             <ul>
                 <li>No manipule al animal sin protección si está herido o asustado.</li>
@@ -116,7 +135,7 @@
         </aside>
     </main>
 
-    <footer><!-- footer para el pie de pagina -->
+    <footer class="footer"><!-- footer para el pie de pagina -->
         <p>Prototipo Web para el Sistema de Control de Rescate y Adopción. <br>Diseño realizado con fines educativos para la asignatura Desarrollo de Sistema Informáticos * UTM * 2026.</p>
     </footer>
 

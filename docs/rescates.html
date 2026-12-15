@@ -22,47 +22,59 @@
 <main>
     <section>
         <h2>Listado Organizado de Casos Registrados</h2>
-        <p>A continuación se presentan los registros de animales reportados y su estado actual.</p>
+        <article><!-- article agrupa el contenido principal e independiente de la seccion (el listado) -->
+            <p>A continuación se presentan los registros de animales reportados y su estado actual.</p>
 
-        <!-- datos de prueba ingresados manualmente; no es una tabla dinamica ni conectada a BD -->
-        <table><!-- table crea la estructura de la tabla, sin border ya q se maneja en el css -->
-            <caption>Registro General de Rescates</caption><!-- caption es el titulo visible de la tabla -->
+            <!-- datos de prueba ingresados manualmente; no es una tabla dinamica ni conectada a BD -->
+            <table><!-- table crea la estructura de la tabla, sin border ya q se maneja en el css -->
+                <caption>Registro General de Rescates</caption><!-- caption es el titulo visible de la tabla -->
 
-            <thead><!-- thead agrupa las filas del encabezado de la tabla -->
-            <tr><!-- tr define una fila en la tabla -->
-                <th>Código</th><!-- th define una celda de encabezado (texto en negrita y centrado por defecto) -->
-                <th>Título / Nombre Provisional</th>
-                <th>Categoría</th>
-                <th>Urgencia Médica</th>
-                <th>Estado Actual</th>
-            </tr>
-            </thead>
+                <thead><!-- thead agrupa las filas del encabezado de la tabla -->
+                <tr><!-- tr define una fila en la tabla -->
+                    <th>Código</th><!-- th define una celda de encabezado (texto en negrita y centrado por defecto) -->
+                    <th>Título / Nombre Provisional</th>
+                    <th>Categoría</th>
+                    <th>Urgencia Médica</th>
+                    <th>Estado Actual</th>
+                </tr>
+                </thead>
 
-            <tbody><!-- tbody agrupa las filas con el contenido o el cuerpo de la tabla -->
-            <tr>
-                <td>001</td><!-- td define una celda de datos normal -->
-                <td>Caso Firulais</td>
-                <td>Perros</td>
-                <td>Alta</td>
-                <td>En Veterinaria</td>
-            </tr>
-            <tr>
-                <td>002</td>
-                <td>Michi Centro</td>
-                <td>Gatos</td>
-                <td>Media</td>
-                <td>En Albergue</td>
-            </tr>
-            <tr>
-                <td>003</td>
-                <td>Búho Lechuza</td>
-                <td>Fauna Silvestre</td>
-                <td>Baja</td>
-                <td>Liberado</td>
-            </tr>
-            </tbody>
-        </table>
+                <tbody><!-- tbody agrupa las filas con el contenido o el cuerpo de la tabla -->
+                <tr>
+                    <td>001</td><!-- td define una celda de datos normal -->
+                    <td>Caso Firulais</td>
+                    <td>Perros</td>
+                    <td>Alta</td>
+                    <td>En Veterinaria</td>
+                </tr>
+                <tr>
+                    <td>002</td>
+                    <td>Michi Centro</td>
+                    <td>Gatos</td>
+                    <td>Media</td>
+                    <td>En Albergue</td>
+                </tr>
+                <tr>
+                    <td>003</td>
+                    <td>Búho Lechuza</td>
+                    <td>Fauna Silvestre</td>
+                    <td>Baja</td>
+                    <td>Liberado</td>
+                </tr>
+                </tbody>
+            </table>
+        </article>
     </section>
+
+    <aside>
+        <h2>Estados de un Caso</h2>
+        <ul>
+            <li><strong>En Veterinaria:</strong> El animal está recibiendo atención médica.</li>
+            <li><strong>En Albergue:</strong> El animal está recuperado y en espera de adopción.</li>
+            <li><strong>Liberado:</strong> Fauna silvestre devuelta a su hábitat natural.</li>
+            <li><strong>Adoptado:</strong> El animal ya tiene un hogar responsable.</li>
+        </ul>
+    </aside>
 </main>
 <footer>
     <p>Prototipo Web para el Sistema de Control de Rescate y Adopción. <br>Diseño realizado con fines educativos para la asignatura Desarrollo de Sistema Informáticos * UTM * 2026.</p>

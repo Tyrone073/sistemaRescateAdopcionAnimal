@@ -4,23 +4,30 @@
     <meta charset="UTF-8">
 <!--    <meta name="viewport" content="width=device-width, initial-scale=1">-->
     <title>Sistema de Control de Rescate y Adopcion - Inicio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <img src="assets/img/Logo_Transparente.png" alt="Logo del Sistema de Rescate Animal">
-        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        <p>Plataforma para el reporte, seguimiento y adopción de animales rescatados.</p>
-        <nav>
-            <ul>
-                <li><a href="index.html" target="_blank">Inicio</a></li>
-                <li><a href="reportar.html" target="_blank">Reportar Rescate</a></li>
-                <li><a href="rescates.html" target="_blank">Ver Rescates</a></li>
-            </ul>
-        </nav>
+    <header class="header">
+        <div class="header-contenido">
+            <img class="logo" src="assets/img/Logo_Transparente.png" alt="Logo del Sistema de Rescate Animal">
+
+            <div class="header-texto">
+                <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+                <p>Plataforma para el reporte, seguimiento y adopción de animales rescatados.</p>
+            </div>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav-lista-enlaces">
+                    <li><a class="nav-enlace" href="index.html" target="_blank">Inicio</a></li>
+                    <li><a class="nav-enlace" href="reportar.html" target="_blank">Reportar Rescate</a></li>
+                    <li><a class="nav-enlace" href="rescates.html" target="_blank">Ver Rescates</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <section>
+    <main class="contenedor">
+        <section class="seccion">
             <h2>Bienvenido a la Red de Rescate</h2>
             <article>
                 <h3>Nuestra Misión</h3>
@@ -28,22 +35,33 @@
             </article>
         </section>
 
-        <section>
+        <section class="seccion">
             <h2>¿Cómo participar?</h2>
-            <ul>
-                <li><strong>Reportar:</strong> Registra un caso de un animal en riesgo con la ubicación y detalles del estado.</li> <!-- Strong es el estilo en negrita-->
-                <li><strong>Consultar:</strong> Revisa el listado de rescates activos y finalizados.</li>
-                <li><strong>Adoptar:</strong> Ponte en contacto para darle un hogar a un animal recuperado.</li>
+            <ul class="filas">
+                <li class="card card-contenido">
+                    <p><strong>Reportar:</strong> Registra un caso de un animal en riesgo con la ubicación y detalles del estado.</p>  <!-- Strong es el estilo en negrita-->
+                    <a href="reportar.html" class="btn btn-primario">Reportar Caso</a>
+                </li>
+
+                <li class="card card-contenido">
+                    <p><strong>Consultar:</strong> Revisa el listado de rescates activos y finalizados.</p>
+                    <a href="rescates.html" class="btn btn-secundario">Ver Rescates</a>
+                </li>
+
+                <li class="card card-contenido">
+                    <p><strong>Adoptar:</strong> Ponte en contacto para darle un hogar a un animal recuperado.</p>
+                    <a href="rescates.html" class="btn btn-primario">Consultar Adopciones</a>
+                </li>
             </ul>
         </section>
 
-        <aside><!-- nota de contacto de 'emergencia' -->
-            <h2>Contactos de Emergencia</h2>
+        <aside class="seccion"><!-- nota de contacto de 'emergencia' -->
+            <h2>Contactos de Emergencia <span class="badge badge-alta">Línea 24/7</span></h2>
             <p>Si el caso requiere atención inmediata de las autoridades o brigadas de emergencia medica veterinaria, comuníquese a la línea directa de atención.</p>
         </aside>
     </main>
 
-    <footer>
+    <footer class="footer">
         <p>Prototipo Web para el Sistema de Control de Rescate y Adopción. <br>Diseño realizado con fines educativos para la asignatura Desarrollo de Sistema Informáticos * UTM * 2026.</p>
     </footer>
 </body>

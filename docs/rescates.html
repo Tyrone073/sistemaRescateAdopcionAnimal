@@ -4,34 +4,43 @@
     <meta charset="UTF-8">
 <!--    <meta name="viewport" content="width=device-width, initial-scale=1">1-->
     <title>Sistema de Control de Rescate y Adopcion - Estado de rescates</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <img src="assets/img/Logo_Transparente.png" alt="Logo del Sistema de Rescate Animal">
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <nav>
-        <ul>
-            <li><a href="index.html" target="_blank">Inicio</a></li><!-- target -blank abre nueva pagina al ingresar en el enlace-->
-            <li><a href="reportar.html" target="_blank">Reportar Rescate</a></li>
-            <li><a href="rescates.html" target="_blank">Ver Rescates</a></li>
-        </ul>
-    </nav>
+<header class="header">
+    <div class="header-contenido">
+        <img class="logo" src="assets/img/Logo_Transparente.png" alt="Logo del Sistema de Rescate Animal">
+
+        <div class="header-texto">
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+            <p>Plataforma para el reporte, seguimiento y adopción de animales rescatados.</p>
+        </div>
+
+        <nav aria-label="Navegación principal">
+            <ul class="nav-lista-enlaces">
+                <li><a class="nav-enlace" href="index.html" target="_blank">Inicio</a></li>
+                <li><a class="nav-enlace" href="reportar.html">Reportar Rescate</a></li>
+                <li><a class="nav-enlace" href="rescates.html">Ver Rescates</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
-<main>
-    <section>
+<main class="contenedor">
+    <section class="seccion">
         <h2>Listado Organizado de Casos Registrados</h2>
-        <article><!-- article agrupa el contenido principal e independiente de la seccion (el listado) -->
+        <article><!-- article agrupa el contenido principal e independiente de la seccion -->
+            <h3>Registro General de Rescates</h3>
             <p>A continuación se presentan los registros de animales reportados y su estado actual.</p>
 
             <!-- datos de prueba ingresados manualmente; no es una tabla dinamica ni conectada a BD -->
-            <table><!-- table crea la estructura de la tabla, sin border ya q se maneja en el css -->
-                <caption>Registro General de Rescates</caption><!-- caption es el titulo visible de la tabla -->
+            <table class="tabla"><!-- table crea la estructura de la tabla, sin border ya q se maneja en el css -->
+                <caption>Detalle de animales atendidos y en seguimiento</caption><!-- caption es el titulo visible de la tabla -->
 
                 <thead><!-- thead agrupa las filas del encabezado de la tabla -->
                 <tr><!-- tr define una fila en la tabla -->
-                    <th>Código</th><!-- th define una celda de encabezado (texto en negrita y centrado por defecto) -->
+                    <th>Código</th><!-- th define una celda de encabezado -->
                     <th>Título / Nombre Provisional</th>
                     <th>Categoría</th>
                     <th>Urgencia Médica</th>
@@ -44,21 +53,21 @@
                     <td>001</td><!-- td define una celda de datos normal -->
                     <td>Caso Firulais</td>
                     <td>Perros</td>
-                    <td>Alta</td>
+                    <td><span class="badge badge-alta">Alta</span></td>
                     <td>En Veterinaria</td>
                 </tr>
                 <tr>
                     <td>002</td>
                     <td>Michi Centro</td>
                     <td>Gatos</td>
-                    <td>Media</td>
+                    <td><span class="badge badge-media">Media</span></td>
                     <td>En Albergue</td>
                 </tr>
                 <tr>
                     <td>003</td>
                     <td>Búho Lechuza</td>
                     <td>Fauna Silvestre</td>
-                    <td>Baja</td>
+                    <td><span class="badge badge-baja">Baja</span></td>
                     <td>Liberado</td>
                 </tr>
                 </tbody>
@@ -66,7 +75,7 @@
         </article>
     </section>
 
-    <aside>
+    <aside class="seccion aside">
         <h2>Estados de un Caso</h2>
         <ul>
             <li><strong>En Veterinaria:</strong> El animal está recibiendo atención médica.</li>
@@ -76,7 +85,7 @@
         </ul>
     </aside>
 </main>
-<footer>
+<footer class="footer">
     <p>Prototipo Web para el Sistema de Control de Rescate y Adopción. <br>Diseño realizado con fines educativos para la asignatura Desarrollo de Sistema Informáticos * UTM * 2026.</p>
 </footer>
 

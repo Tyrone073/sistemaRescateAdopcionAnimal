@@ -381,3 +381,10 @@ body {
     padding-left: 20px;
 }
 
+/* RESCATES.HTML */
+/*titulo de la tabla de detalle */
+.tabla caption {
+    margin: 12px 0 5px;
+    font-weight: bold;
+    color: var(--color-texto-suave);
+}

@@ -384,7 +384,18 @@ body {
     padding-left: 20px;
 }
 
+/* REPORTAR.HTML*/
+.filas-urgencia {
+    grid-template-columns: 1fr;
+}
+
 /* RESCATES.HTML */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
 /*titulo de la tabla de detalle */
 .tabla caption {
     margin: 12px 0 5px;
@@ -426,6 +437,10 @@ body {
     .seccion {
         padding: 20px;
     }
+
+    .tabla {
+        min-width: 600px;
+    }
 }
 
 /* movil (hasta 480px) */
@@ -461,5 +476,9 @@ body {
 
     .btn {
         width: 100%;
+    }
+
+    .tabla {
+        min-width: 560px;
     }
 }

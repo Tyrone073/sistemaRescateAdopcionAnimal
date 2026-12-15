@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-<!--    <meta name="viewport" content="width=device-width, initial-scale=1">1-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sistema de Control de Rescate y Adopcion - Estado de rescates</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -34,44 +34,46 @@
             <h3>Registro General de Rescates</h3>
             <p>A continuación se presentan los registros de animales reportados y su estado actual.</p>
 
-            <!-- datos de prueba ingresados manualmente; no es una tabla dinamica ni conectada a BD -->
-            <table class="tabla"><!-- table crea la estructura de la tabla, sin border ya q se maneja en el css -->
-                <caption>Detalle de animales atendidos y en seguimiento</caption><!-- caption es el titulo visible de la tabla -->
+            <div class="tabla-contenedor">
+                <!-- datos de prueba ingresados manualmente; no es una tabla dinamica ni conectada a BD -->
+                <table class="tabla"><!-- table crea la estructura de la tabla, sin border ya q se maneja en el css -->
+                    <caption>Detalle de animales atendidos y en seguimiento</caption><!-- caption es el titulo visible de la tabla -->
 
-                <thead><!-- thead agrupa las filas del encabezado de la tabla -->
-                <tr><!-- tr define una fila en la tabla -->
-                    <th>Código</th><!-- th define una celda de encabezado -->
-                    <th>Título / Nombre Provisional</th>
-                    <th>Categoría</th>
-                    <th>Urgencia Médica</th>
-                    <th>Estado Actual</th>
-                </tr>
-                </thead>
+                    <thead><!-- thead agrupa las filas del encabezado de la tabla -->
+                    <tr><!-- tr define una fila en la tabla -->
+                        <th>Código</th><!-- th define una celda de encabezado -->
+                        <th>Título / Nombre Provisional</th>
+                        <th>Categoría</th>
+                        <th>Urgencia Médica</th>
+                        <th>Estado Actual</th>
+                    </tr>
+                    </thead>
 
-                <tbody><!-- tbody agrupa las filas con el contenido o el cuerpo de la tabla -->
-                <tr>
-                    <td>001</td><!-- td define una celda de datos normal -->
-                    <td>Caso Firulais</td>
-                    <td>Perros</td>
-                    <td><span class="badge badge-alta">Alta</span></td>
-                    <td>En Veterinaria</td>
-                </tr>
-                <tr>
-                    <td>002</td>
-                    <td>Michi Centro</td>
-                    <td>Gatos</td>
-                    <td><span class="badge badge-media">Media</span></td>
-                    <td>En Albergue</td>
-                </tr>
-                <tr>
-                    <td>003</td>
-                    <td>Búho Lechuza</td>
-                    <td>Fauna Silvestre</td>
-                    <td><span class="badge badge-baja">Baja</span></td>
-                    <td>Liberado</td>
-                </tr>
-                </tbody>
-            </table>
+                    <tbody><!-- tbody agrupa las filas con el contenido o el cuerpo de la tabla -->
+                    <tr>
+                        <td>001</td><!-- td define una celda de datos normal -->
+                        <td>Caso Firulais</td>
+                        <td>Perros</td>
+                        <td><span class="badge badge-alta">Alta</span></td>
+                        <td>En Veterinaria</td>
+                    </tr>
+                    <tr>
+                        <td>002</td>
+                        <td>Michi Centro</td>
+                        <td>Gatos</td>
+                        <td><span class="badge badge-media">Media</span></td>
+                        <td>En Albergue</td>
+                    </tr>
+                    <tr>
+                        <td>003</td>
+                        <td>Búho Lechuza</td>
+                        <td>Fauna Silvestre</td>
+                        <td><span class="badge badge-baja">Baja</span></td>
+                        <td>Liberado</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </article>
     </section>
 

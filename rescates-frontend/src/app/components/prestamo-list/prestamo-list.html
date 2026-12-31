@@ -1,1 +1,284 @@
-<p>prestamo-list works!</p>
+<section class="seccion">
+  <h2>
+    Listado Organizado de Casos Registrados
+    <a routerLink="/reportar" class="btn btn-primario btn-sm">+ Reportar Rescate</a>
+  </h2>
+
+  <p class="intro-texto">
+    Consulta, filtra, actualiza el estado o gestiona los animales registrados en el sistema.
+  </p>
+
+  @if (mensajeExito()) {
+    <div class="alerta alerta-exito" role="status">
+      <span>{{ mensajeExito() }}</span>
+      <button
+        type="button"
+        class="btn-cerrar"
+        aria-label="Cerrar notificación"
+        (click)="mensajeExito.set(null)"
+      >
+        &times;
+      </button>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="alerta alerta-error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="btn btn-peligro btn-sm" (click)="cargarRescates()">
+        Reintentar
+      </button>
+    </div>
+  }
+
+  <div class="filtros-panel">
+    <div class="filtro-item filtro-busqueda">
+      <label class="form-label" for="filtroBusqueda">Buscar</label>
+      <input
+        id="filtroBusqueda"
+        type="search"
+        class="form-control"
+        placeholder="Título o descripción..."
+        [ngModel]="busqueda()"
+        (ngModelChange)="busqueda.set($event)"
+      />
+    </div>
+
+    <div class="filtro-item">
+      <label class="form-label" for="filtroCategoria">Categoría</label>
+      <select
+        id="filtroCategoria"
+        class="form-control"
+        [ngModel]="filtroCategoria()"
+        (ngModelChange)="filtroCategoria.set($event)"
+      >
+        <option value="">Todas</option>
+        @for (opcion of categoriaOpciones; track opcion.valor) {
+          <option [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filtro-item">
+      <label class="form-label" for="filtroUrgencia">Urgencia</label>
+      <select
+        id="filtroUrgencia"
+        class="form-control"
+        [ngModel]="filtroUrgencia()"
+        (ngModelChange)="filtroUrgencia.set($event)"
+      >
+        <option value="">Todas</option>
+        @for (opcion of urgenciaOpciones; track opcion.valor) {
+          <option [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filtro-item">
+      <label class="form-label" for="filtroEstado">Estado</label>
+      <select
+        id="filtroEstado"
+        class="form-control"
+        [ngModel]="filtroEstado()"
+        (ngModelChange)="filtroEstado.set($event)"
+      >
+        <option value="">Todos</option>
+        @for (opcion of estadoOpciones; track opcion.valor) {
+          <option [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+        }
+      </select>
+    </div>
+
+    @if (hayFiltrosActivos()) {
+      <div class="filtro-accion">
+        <button type="button" class="btn btn-contorno btn-sm" (click)="limpiarFiltros()">
+          Limpiar
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (cargando()) {
+    <div class="estado-caja" role="status">
+      <p>Cargando casos de rescate desde el servidor...</p>
+    </div>
+  } @else if (rescates().length === 0) {
+    <div class="estado-caja">
+      <p>Aún no hay casos de rescate registrados.</p>
+      <a routerLink="/reportar" class="btn btn-primario">Registrar primer caso</a>
+    </div>
+  } @else if (rescatesFiltrados().length === 0) {
+    <div class="estado-caja">
+      <p>No se encontraron rescates que coincidan con los filtros seleccionados.</p>
+      <button type="button" class="btn btn-contorno" (click)="limpiarFiltros()">
+        Mostrar todos los casos
+      </button>
+    </div>
+  } @else {
+    <div class="tabla-vista tabla-contenedor">
+      <table class="tabla">
+        <caption>
+          Mostrando {{ rescatesFiltrados().length }} de {{ rescates().length }} rescates
+        </caption>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Categoría</th>
+            <th>Urgencia</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (rescate of rescatesFiltrados(); track rescate.id) {
+            <tr>
+              <td class="celda-codigo">{{ formatearCodigo(rescate.id) }}</td>
+              <td class="celda-titulo">{{ rescate.titulo }}</td>
+              <td class="celda-descripcion">{{ rescate.descripcion }}</td>
+              <td>{{ categoriaLabels[rescate.categoria] }}</td>
+              <td>
+                <span class="badge" [class]="obtenerClaseUrgencia(rescate.urgencia)">
+                  {{ urgenciaLabels[rescate.urgencia] }}
+                </span>
+              </td>
+              <td>
+                <select
+                  class="badge-select"
+                  [class]="obtenerClaseEstado(rescate.estado)"
+                  [attr.aria-label]="'Cambiar estado de ' + rescate.titulo"
+                  [disabled]="actualizandoEstadoId() === rescate.id"
+                  [value]="rescate.estado"
+                  (change)="cambiarEstado(rescate, $event)"
+                >
+                  @for (opcion of estadoOpciones; track opcion.valor) {
+                    <option [value]="opcion.valor" [selected]="opcion.valor === rescate.estado">
+                      {{ opcion.etiqueta }}
+                    </option>
+                  }
+                </select>
+              </td>
+              <td>
+                <div class="acciones-grupo">
+                  <a [routerLink]="['/editar', rescate.id]" class="btn btn-primario btn-sm">
+                    Editar
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-peligro btn-sm"
+                    (click)="solicitarEliminacion(rescate)"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tarjetas-vista">
+      <p class="resumen-conteo">
+        Mostrando {{ rescatesFiltrados().length }} de {{ rescates().length }} rescates
+      </p>
+      @for (rescate of rescatesFiltrados(); track rescate.id) {
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-titulo">
+              {{ formatearCodigo(rescate.id) }} — {{ rescate.titulo }}
+            </h3>
+            <span class="badge" [class]="obtenerClaseUrgencia(rescate.urgencia)">
+              {{ urgenciaLabels[rescate.urgencia] }}
+            </span>
+          </div>
+          <div class="card-body">
+            <p class="tarjeta-campo">
+              <strong>Categoría:</strong> {{ categoriaLabels[rescate.categoria] }}
+            </p>
+            <p class="tarjeta-campo tarjeta-estado">
+              <strong>Estado:</strong>
+              <select
+                class="badge-select"
+                [class]="obtenerClaseEstado(rescate.estado)"
+                [attr.aria-label]="'Cambiar estado de ' + rescate.titulo"
+                [disabled]="actualizandoEstadoId() === rescate.id"
+                [value]="rescate.estado"
+                (change)="cambiarEstado(rescate, $event)"
+              >
+                @for (opcion of estadoOpciones; track opcion.valor) {
+                  <option [value]="opcion.valor" [selected]="opcion.valor === rescate.estado">
+                    {{ opcion.etiqueta }}
+                  </option>
+                }
+              </select>
+            </p>
+            <p class="tarjeta-descripcion">{{ rescate.descripcion }}</p>
+          </div>
+          <div class="card-footer">
+            <a [routerLink]="['/editar', rescate.id]" class="btn btn-primario btn-sm">Editar</a>
+            <button
+              type="button"
+              class="btn btn-peligro btn-sm"
+              (click)="solicitarEliminacion(rescate)"
+            >
+              Eliminar
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
+
+<aside class="seccion aside">
+  <h2>Estados de un Caso</h2>
+  <ul>
+    <li><strong>Rescatado:</strong> El animal fue reportado y puesto a salvo recientemente.</li>
+    <li><strong>En tratamiento:</strong> El animal está recibiendo atención médica veterinaria.</li>
+    <li><strong>En adopción:</strong> El animal está recuperado y en espera de un hogar.</li>
+    <li><strong>Adoptado:</strong> El animal ya cuenta con un hogar responsable.</li>
+  </ul>
+</aside>
+
+@if (rescateAEliminar(); as objetivo) {
+  <div
+    class="modal-fondo"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal-eliminar"
+    (click)="cancelarEliminacion()"
+  >
+    <div class="modal-caja card" (click)="$event.stopPropagation()">
+      <div class="card-header">
+        <h3 id="titulo-modal-eliminar" class="card-titulo">Confirmar eliminación</h3>
+      </div>
+      <div class="card-body">
+        <p>
+          ¿Estás seguro de que deseas eliminar el registro
+          <strong>{{ formatearCodigo(objetivo.id) }} — {{ objetivo.titulo }}</strong>?
+        </p>
+        <p class="modal-aviso">Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="card-footer modal-acciones">
+        <button
+          type="button"
+          class="btn btn-contorno btn-sm"
+          [disabled]="eliminando()"
+          (click)="cancelarEliminacion()"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="btn btn-peligro btn-sm"
+          [disabled]="eliminando()"
+          (click)="confirmarEliminacion()"
+        >
+          {{ eliminando() ? 'Eliminando...' : 'Sí, eliminar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

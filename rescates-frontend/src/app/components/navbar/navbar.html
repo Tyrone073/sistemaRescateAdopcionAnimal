@@ -1,1 +1,41 @@
-<p>navbar works!</p>
+<header class="header">
+  <div class="header-contenido">
+    <a routerLink="/" aria-label="Ir al inicio">
+      <img
+        class="logo"
+        src="assets/img/Logo_Transparente.png"
+        alt="Logo del Sistema de Rescate Animal"
+      />
+    </a>
+
+    <div class="header-texto">
+      <h1>{{ titulo }}</h1>
+      <p>Plataforma para el reporte, seguimiento y adopción de animales rescatados.</p>
+    </div>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-lista-enlaces">
+        <li>
+          <a
+            class="nav-enlace"
+            routerLink="/"
+            routerLinkActive="activo"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            Inicio
+          </a>
+        </li>
+        <li>
+          <a class="nav-enlace" routerLink="/rescates" routerLinkActive="activo">
+            Ver Rescates
+          </a>
+        </li>
+        <li>
+          <a class="nav-enlace" routerLink="/reportar" routerLinkActive="activo">
+            Reportar Rescate
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

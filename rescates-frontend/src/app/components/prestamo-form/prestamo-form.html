@@ -1,1 +1,198 @@
-<p>prestamo-form works!</p>
+<section class="seccion">
+  <h2>
+    {{ esEdicion() ? 'Editar Caso de Rescate' : 'Formulario de Reporte de Rescate' }}
+    <a routerLink="/rescates" class="btn btn-contorno btn-sm">Volver al listado</a>
+  </h2>
+
+  <article>
+    <h3>{{ esEdicion() ? 'Actualiza los datos del caso' : 'Datos del Caso a Reportar' }}</h3>
+    <p class="form-intro">
+      {{
+        esEdicion()
+          ? 'Modifica la información necesaria y guarda los cambios para actualizar el registro.'
+          : 'Por favor complete el siguiente formulario con la información precisa sobre el animal en riesgo.'
+      }}
+    </p>
+
+    @if (error()) {
+      <div class="alerta alerta-error" role="alert">
+        <span>{{ error() }}</span>
+        @if (esEdicion() && !cargandoRegistro() && !guardando()) {
+          <a routerLink="/rescates" class="btn btn-contorno btn-sm">Ir al listado</a>
+        }
+      </div>
+    }
+
+    @if (cargandoRegistro()) {
+      <div class="estado-caja" role="status">
+        <p>Cargando datos del rescate...</p>
+      </div>
+    } @else {
+      <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+        <fieldset class="fieldset-grupo">
+          <legend><strong>Detalles del Rescate</strong></legend>
+
+          <div class="form-grupo">
+            <label class="form-label" for="tituloCaso">
+              Título del Caso / Nombre Provisional: *
+            </label>
+            <input
+              class="form-control"
+              [class.invalido]="mostrarError('titulo')"
+              type="text"
+              id="tituloCaso"
+              formControlName="titulo"
+              placeholder="Ej. Perro rescatado en Av. Central"
+            />
+            @if (mostrarError('titulo')) {
+              <span class="mensaje-error" role="alert">
+                @if (
+                  formulario.controls.titulo.hasError('required') ||
+                  formulario.controls.titulo.hasError('soloEspacios')
+                ) {
+                  El título del caso es obligatorio.
+                } @else if (formulario.controls.titulo.hasError('minlength')) {
+                  El título debe tener al menos 3 caracteres.
+                } @else {
+                  El título no puede superar los 120 caracteres.
+                }
+              </span>
+            }
+          </div>
+
+          <div class="filas">
+            <div class="form-grupo">
+              <label class="form-label" for="categoriaAnimal">Categoría del Animal: *</label>
+              <select
+                class="form-control"
+                [class.invalido]="mostrarError('categoria')"
+                id="categoriaAnimal"
+                formControlName="categoria"
+              >
+                <option value="">-- Seleccione una opción --</option>
+                @for (opcion of categoriaOpciones; track opcion.valor) {
+                  <option [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+                }
+              </select>
+              @if (mostrarError('categoria')) {
+                <span class="mensaje-error" role="alert">
+                  Debes seleccionar una categoría.
+                </span>
+              }
+            </div>
+
+            <div class="form-grupo">
+              <label class="form-label" for="estadoCaso">Estado Actual: *</label>
+              <select
+                class="form-control"
+                [class.invalido]="mostrarError('estado')"
+                id="estadoCaso"
+                formControlName="estado"
+              >
+                @for (opcion of estadoOpciones; track opcion.valor) {
+                  <option [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+                }
+              </select>
+              @if (mostrarError('estado')) {
+                <span class="mensaje-error" role="alert">Debes seleccionar un estado.</span>
+              }
+            </div>
+          </div>
+
+          <div class="form-grupo">
+            <p class="form-label">Nivel de Urgencia Médica: *</p>
+            <div class="urgencia-opciones">
+              @for (opcion of urgenciaOpciones; track opcion.valor) {
+                <label class="urgencia-label" [for]="'urgencia-' + opcion.valor">
+                  <input
+                    type="radio"
+                    [id]="'urgencia-' + opcion.valor"
+                    formControlName="urgencia"
+                    [value]="opcion.valor"
+                  />
+                  <span class="badge" [class]="obtenerClaseUrgencia(opcion.valor)">
+                    {{ opcion.etiqueta }}
+                  </span>
+                </label>
+              }
+            </div>
+            @if (mostrarError('urgencia')) {
+              <span class="mensaje-error" role="alert">
+                Debes indicar el nivel de urgencia médica.
+              </span>
+            }
+          </div>
+
+          <div class="form-grupo">
+            <label class="form-label" for="descripcionCaso">
+              Descripción detallada de la situación: *
+            </label>
+            <textarea
+              class="form-control"
+              [class.invalido]="mostrarError('descripcion')"
+              id="descripcionCaso"
+              formControlName="descripcion"
+              rows="5"
+              placeholder="Indica ubicación aproximada, estado visible del animal y cualquier detalle útil para el equipo de rescate..."
+            ></textarea>
+            <div class="descripcion-meta">
+              <div>
+                @if (mostrarError('descripcion')) {
+                  <span class="mensaje-error" role="alert">
+                    @if (
+                      formulario.controls.descripcion.hasError('required') ||
+                      formulario.controls.descripcion.hasError('soloEspacios')
+                    ) {
+                      La descripción es obligatoria.
+                    } @else if (formulario.controls.descripcion.hasError('minlength')) {
+                      Escribe al menos 10 caracteres para describir el caso.
+                    } @else {
+                      La descripción no puede superar los 1000 caracteres.
+                    }
+                  </span>
+                }
+              </div>
+              <span class="contador-caracteres">
+                {{ formulario.controls.descripcion.value.length }} / 1000
+              </span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="acciones-form">
+          <button type="submit" class="btn btn-primario" [disabled]="guardando()">
+            @if (guardando()) {
+              Guardando...
+            } @else if (esEdicion()) {
+              Guardar Cambios
+            } @else {
+              Enviar Reporte
+            }
+          </button>
+
+          @if (!esEdicion()) {
+            <button
+              type="button"
+              class="btn btn-peligro"
+              [disabled]="guardando()"
+              (click)="limpiar()"
+            >
+              Limpiar Formulario
+            </button>
+          }
+
+          <a routerLink="/rescates" class="btn btn-contorno">Cancelar</a>
+        </div>
+      </form>
+    }
+  </article>
+</section>
+
+<aside class="seccion aside">
+  <h2>Recomendaciones de Seguridad</h2>
+  <ul>
+    <li>No manipule al animal sin protección si está herido o asustado.</li>
+    <li>Mantenga una distancia segura con la fauna silvestre y no intente capturarla.</li>
+    <li>Incluya en la descripción referencias claras del lugar para facilitar su ubicación.</li>
+  </ul>
+</aside>

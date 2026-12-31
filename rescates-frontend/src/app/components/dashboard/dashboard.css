@@ -1,0 +1,75 @@
+.metrica-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border-radius: var(--radio-borde);
+  text-decoration: none;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid var(--color-primario);
+  box-shadow: var(--sombra-tarjeta);
+  transition: var(--transicion);
+}
+
+.metrica-card:hover,
+.metrica-card:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.metrica-primario {
+  border-left-color: var(--color-primario);
+}
+
+.metrica-advertencia {
+  border-left-color: var(--color-advertencia);
+}
+
+.metrica-info {
+  border-left-color: var(--color-info);
+}
+
+.metrica-peligro {
+  border-left-color: var(--color-peligro);
+}
+
+.metrica-etiqueta {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--color-texto-suave);
+}
+
+.metrica-valor {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-primario);
+}
+
+.metrica-peligro .metrica-valor {
+  color: var(--color-peligro-texto);
+}
+
+.metrica-pie {
+  font-size: 13px;
+  color: var(--color-texto-suave);
+}
+
+.caso-meta {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.caso-descripcion {
+  font-size: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

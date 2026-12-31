@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { routes } from '../../app.routes';
 import { Navbar } from './navbar';
 
 describe('Navbar', () => {
@@ -8,6 +10,7 @@ describe('Navbar', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Navbar],
+      providers: [provideRouter(routes)],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Navbar);
@@ -15,7 +18,11 @@ describe('Navbar', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  it('should create and render core navigation links', () => {
     expect(component).toBeTruthy();
+    const hrefs = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('nav a')
+    ).map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/', '/rescates', '/reportar']);
   });
 });

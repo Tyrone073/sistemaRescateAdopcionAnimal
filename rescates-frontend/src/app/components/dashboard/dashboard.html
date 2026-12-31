@@ -1,1 +1,156 @@
-<p>dashboard works!</p>
+<section class="seccion">
+  <h2>Bienvenido a la Red de Rescate</h2>
+  <article>
+    <h3>Nuestra Misión</h3>
+    <p>
+      Facilitar la recolección de información sobre animales en situación de riesgo para coordinar
+      su rescate, atención veterinaria y posterior adopción responsable.
+    </p>
+  </article>
+</section>
+
+<section class="seccion" aria-labelledby="titulo-resumen">
+  <h2 id="titulo-resumen">
+    Resumen en Tiempo Real
+    <button
+      type="button"
+      class="btn btn-contorno btn-sm"
+      (click)="cargarResumen()"
+      [disabled]="cargando()"
+    >
+      {{ cargando() ? 'Actualizando...' : 'Actualizar' }}
+    </button>
+  </h2>
+
+  @if (error()) {
+    <div class="alerta alerta-error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="btn btn-peligro btn-sm" (click)="cargarResumen()">
+        Reintentar
+      </button>
+    </div>
+  }
+
+  <div class="filas filas-4">
+    <a class="metrica-card metrica-primario" routerLink="/rescates">
+      <span class="metrica-etiqueta">Total de Casos</span>
+      <span class="metrica-valor">{{ cargando() ? '—' : totalCasos() }}</span>
+      <span class="metrica-pie">Registrados en el sistema</span>
+    </a>
+
+    <a
+      class="metrica-card metrica-advertencia"
+      routerLink="/rescates"
+      [queryParams]="{ estado: 'EN_TRATAMIENTO' }"
+    >
+      <span class="metrica-etiqueta">En Tratamiento</span>
+      <span class="metrica-valor">{{ cargando() ? '—' : enTratamiento() }}</span>
+      <span class="metrica-pie">Bajo atención veterinaria</span>
+    </a>
+
+    <a
+      class="metrica-card metrica-info"
+      routerLink="/rescates"
+      [queryParams]="{ estado: 'EN_ADOPCION' }"
+    >
+      <span class="metrica-etiqueta">En Adopción</span>
+      <span class="metrica-valor">{{ cargando() ? '—' : enAdopcion() }}</span>
+      <span class="metrica-pie">Listos para un hogar</span>
+    </a>
+
+    <a
+      class="metrica-card metrica-peligro"
+      routerLink="/rescates"
+      [queryParams]="{ urgencia: 'ALTA' }"
+    >
+      <span class="metrica-etiqueta">Alta Urgencia</span>
+      <span class="metrica-valor">{{ cargando() ? '—' : altaUrgencia() }}</span>
+      <span class="metrica-pie">Requieren prioridad</span>
+    </a>
+  </div>
+</section>
+
+<section class="seccion">
+  <h2>¿Cómo participar?</h2>
+  <ul class="filas filas-3">
+    <li class="card card-contenido">
+      <p>
+        <strong>Reportar:</strong> Registra un caso de un animal en riesgo con su categoría,
+        urgencia y descripción detallada.
+      </p>
+      <a routerLink="/reportar" class="btn btn-primario">Reportar Caso</a>
+    </li>
+
+    <li class="card card-contenido">
+      <p>
+        <strong>Consultar:</strong> Revisa el listado completo de rescates activos, en tratamiento
+        y finalizados.
+      </p>
+      <a routerLink="/rescates" class="btn btn-secundario">Ver Rescates</a>
+    </li>
+
+    <li class="card card-contenido">
+      <p>
+        <strong>Adoptar:</strong> Filtra los animales recuperados que están listos para encontrar un
+        hogar responsable.
+      </p>
+      <a
+        routerLink="/rescates"
+        [queryParams]="{ estado: 'EN_ADOPCION' }"
+        class="btn btn-primario"
+      >
+        Consultar Adopciones
+      </a>
+    </li>
+  </ul>
+</section>
+
+@if (!cargando() && casosRecientes().length > 0) {
+  <section class="seccion">
+    <h2>
+      Últimos Casos Registrados
+      <a routerLink="/rescates" class="btn btn-contorno btn-sm">Ver todos</a>
+    </h2>
+
+    <div class="filas filas-3">
+      @for (rescate of casosRecientes(); track rescate.id) {
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-titulo">{{ rescate.titulo }}</h3>
+            <span class="badge" [class]="obtenerClaseUrgencia(rescate.urgencia)">
+              {{ urgenciaLabels[rescate.urgencia] }}
+            </span>
+          </div>
+          <div class="card-body">
+            <p class="caso-meta">
+              <strong>Categoría:</strong> {{ categoriaLabels[rescate.categoria] }}
+            </p>
+            <p class="caso-meta">
+              <strong>Estado:</strong>
+              <span class="badge" [class]="obtenerClaseEstado(rescate.estado)">
+                {{ estadoLabels[rescate.estado] }}
+              </span>
+            </p>
+            <p class="caso-descripcion">{{ rescate.descripcion }}</p>
+          </div>
+          <div class="card-footer">
+            <a [routerLink]="['/editar', rescate.id]" class="btn btn-primario btn-sm">
+              Editar Caso
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+}
+
+<aside class="seccion">
+  <h2>
+    Contactos de Emergencia
+    <span class="badge badge-alta">Línea 24/7</span>
+  </h2>
+  <p>
+    Si el caso requiere atención inmediata de las autoridades o brigadas de emergencia médica
+    veterinaria, comuníquese a la línea directa de atención antes de manipular al animal.
+  </p>
+</aside>

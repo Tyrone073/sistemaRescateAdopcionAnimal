@@ -8,7 +8,7 @@ import {
   Rescate,
   URGENCIA_LABELS,
 } from '../../models/rescate.model';
-import { Prestamo } from '../../services/prestamo';
+import { Rescates } from '../../services/rescates';
 
 @Component({
   imports: [RouterLink],
@@ -17,7 +17,7 @@ import { Prestamo } from '../../services/prestamo';
   templateUrl: './dashboard.html',
 })
 export class Dashboard implements OnInit {
-  private readonly rescateService = inject(Prestamo);
+  private readonly rescateService = inject(Rescates);
 
   protected readonly rescates = signal<Rescate[]>([]);
   protected readonly cargando = signal(true);

@@ -5,7 +5,7 @@ import { environment } from '../../environments/environment';
 import { Rescate } from '../models/rescate.model';
 
 @Service()
-export class Prestamo {
+export class Rescates {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = environment.apiUrl;
 

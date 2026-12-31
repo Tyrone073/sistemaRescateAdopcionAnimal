@@ -15,16 +15,16 @@ import {
   URGENCIA_LABELS,
   URGENCIA_OPCIONES,
 } from '../../models/rescate.model';
-import { Prestamo } from '../../services/prestamo';
+import { Rescates } from '../../services/rescates';
 
 @Component({
   imports: [RouterLink, FormsModule],
-  selector: 'app-prestamo-list',
-  styleUrl: './prestamo-list.css',
-  templateUrl: './prestamo-list.html',
+  selector: 'app-rescates-list',
+  styleUrl: './rescates-list.css',
+  templateUrl: './rescates-list.html',
 })
-export class PrestamoList implements OnInit {
-  private readonly rescateService = inject(Prestamo);
+export class RescatesList implements OnInit {
+  private readonly rescateService = inject(Rescates);
   private readonly route = inject(ActivatedRoute);
 
   protected readonly rescates = signal<Rescate[]>([]);

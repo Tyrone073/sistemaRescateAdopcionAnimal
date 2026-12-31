@@ -17,7 +17,7 @@ import {
   Urgencia,
   URGENCIA_OPCIONES,
 } from '../../models/rescate.model';
-import { Prestamo } from '../../services/prestamo';
+import { Rescates } from '../../services/rescates';
 
 function noSoloEspacios(control: AbstractControl): ValidationErrors | null {
   const valor = control.value as string | null;
@@ -29,13 +29,13 @@ function noSoloEspacios(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
-  selector: 'app-prestamo-form',
-  styleUrl: './prestamo-form.css',
-  templateUrl: './prestamo-form.html',
+  selector: 'app-rescates-form',
+  styleUrl: './rescates-form.css',
+  templateUrl: './rescates-form.html',
 })
-export class PrestamoForm implements OnInit {
+export class RescatesForm implements OnInit {
   private readonly fb = inject(FormBuilder);
-  private readonly rescateService = inject(Prestamo);
+  private readonly rescateService = inject(Rescates);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 

@@ -3,10 +3,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { environment } from '../../environments/environment';
 import { Rescate } from '../models/rescate.model';
-import { Prestamo } from './prestamo';
+import { Rescates } from './rescates';
 
-describe('Prestamo', () => {
-  let service: Prestamo;
+describe('Rescates', () => {
+  let service: Rescates;
   let httpMock: HttpTestingController;
 
   const ejemplo: Rescate = {
@@ -22,7 +22,7 @@ describe('Prestamo', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
-    service = TestBed.inject(Prestamo);
+    service = TestBed.inject(Rescates);
     httpMock = TestBed.inject(HttpTestingController);
   });
 

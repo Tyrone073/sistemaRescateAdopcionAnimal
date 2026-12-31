@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { Dashboard } from './components/dashboard/dashboard';
-import { PrestamoForm } from './components/prestamo-form/prestamo-form';
-import { PrestamoList } from './components/prestamo-list/prestamo-list';
+import { RescatesForm } from './components/rescates-form/rescates-form';
+import { RescatesList } from './components/rescates-list/rescates-list';
 
 export const routes: Routes = [
   {
@@ -11,17 +11,17 @@ export const routes: Routes = [
   },
   {
     path: 'rescates',
-    component: PrestamoList,
+    component: RescatesList,
     title: 'Rescates | Sistema de Rescate Animal',
   },
   {
     path: 'reportar',
-    component: PrestamoForm,
+    component: RescatesForm,
     title: 'Reportar Rescate | Sistema de Rescate Animal',
   },
   {
     path: 'editar/:id',
-    component: PrestamoForm,
+    component: RescatesForm,
     title: 'Editar Rescate | Sistema de Rescate Animal',
   },
   {

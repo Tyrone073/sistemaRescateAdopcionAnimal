@@ -3,19 +3,19 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { routes } from '../../app.routes';
-import { PrestamoForm } from './prestamo-form';
+import { RescatesForm } from './rescates-form';
 
-describe('PrestamoForm', () => {
-  let component: PrestamoForm;
-  let fixture: ComponentFixture<PrestamoForm>;
+describe('RescatesForm', () => {
+  let component: RescatesForm;
+  let fixture: ComponentFixture<RescatesForm>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PrestamoForm],
+      imports: [RescatesForm],
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PrestamoForm);
+    fixture = TestBed.createComponent(RescatesForm);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

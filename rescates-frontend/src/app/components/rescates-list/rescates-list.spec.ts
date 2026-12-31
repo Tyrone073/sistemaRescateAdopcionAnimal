@@ -4,21 +4,21 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { routes } from '../../app.routes';
-import { PrestamoList } from './prestamo-list';
+import { RescatesList } from './rescates-list';
 
-describe('PrestamoList', () => {
-  let component: PrestamoList;
-  let fixture: ComponentFixture<PrestamoList>;
+describe('RescatesList', () => {
+  let component: RescatesList;
+  let fixture: ComponentFixture<RescatesList>;
   let httpMock: HttpTestingController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PrestamoList],
+      imports: [RescatesList],
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     httpMock = TestBed.inject(HttpTestingController);
-    fixture = TestBed.createComponent(PrestamoList);
+    fixture = TestBed.createComponent(RescatesList);
     component = fixture.componentInstance;
     fixture.detectChanges();
 

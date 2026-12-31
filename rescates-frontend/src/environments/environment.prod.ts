@@ -5,5 +5,6 @@
  */
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:8080/api/rescates',
+  // apiUrl: 'http://localhost:8080/api/rescates',
+  apiUrl: 'https://rescatesadopcionanimal-backend.onrender.com/api/rescates',
 };
